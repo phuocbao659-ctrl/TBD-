@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(MaterialApp(debugShowCheckedModeBanner: false, home: ProfileScreen()));
+  runApp(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(fontFamily: 'Inter'),
+      home: ProfileScreen(),
+    ),
+  );
 }
 
 class ProfileScreen extends StatelessWidget {
@@ -43,20 +49,27 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget skill(String text, Color background, Color foreground) {
+  Widget skill(String text, IconData icon, Color background, Color foreground) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 7),
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: foreground,
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: foreground),
+          SizedBox(width: 5),
+          Text(
+            text,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: foreground,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -112,7 +125,7 @@ class ProfileScreen extends StatelessWidget {
       dense: true,
       visualDensity: VisualDensity(vertical: -2),
       contentPadding: EdgeInsets.symmetric(horizontal: 12),
-      leading: Icon(icon, size: 17, color: greyColor),
+      leading: Icon(icon, size: 18, color: greyColor),
       title: Text(text, style: TextStyle(fontSize: 11, color: textColor)),
       trailing: Icon(Icons.chevron_right, size: 18, color: greyColor),
     );
@@ -155,7 +168,7 @@ class ProfileScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: Color(0xFFE2E8F0)),
                   ),
-                  child: Icon(Icons.share, size: 17, color: textColor),
+                  child: Icon(Icons.share_outlined, size: 17, color: textColor),
                 ),
               ],
             ),
@@ -218,7 +231,11 @@ class ProfileScreen extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.location_on, size: 11, color: greyColor),
+                      Icon(
+                        Icons.location_on_outlined,
+                        size: 13,
+                        color: greyColor,
+                      ),
                       SizedBox(width: 4),
                       Text(
                         'Tokyo, Japan',
@@ -271,11 +288,31 @@ class ProfileScreen extends StatelessWidget {
               spacing: 7,
               runSpacing: 7,
               children: [
-                skill('✿ Flutter', Color(0xFFE0F2FE), Color(0xFF0284C7)),
-                skill('<> Dart', Color(0xFFDCFCE7), Color(0xFF15803D)),
-                skill('◆ Clean Arch', Color(0xFFFFE4E6), Color(0xFFE11D48)),
-                skill('⚒ UI/UX', Color(0xFFF3E8FF), Color(0xFF9333EA)),
-                skill('🔥 Firebase', Color(0xFFFEF3C7), Color(0xFFD97706)),
+                skill(
+                  'Flutter',
+                  Icons.flutter_dash,
+                  Color(0xFFE0F2FE),
+                  Color(0xFF0284C7),
+                ),
+                skill('Dart', Icons.code, Color(0xFFDCFCE7), Color(0xFF15803D)),
+                skill(
+                  'Clean Arch',
+                  Icons.layers_outlined,
+                  Color(0xFFFFE4E6),
+                  Color(0xFFE11D48),
+                ),
+                skill(
+                  'UI/UX',
+                  Icons.design_services_outlined,
+                  Color(0xFFF3E8FF),
+                  Color(0xFF9333EA),
+                ),
+                skill(
+                  'Firebase',
+                  Icons.local_fire_department_outlined,
+                  Color(0xFFFEF3C7),
+                  Color(0xFFD97706),
+                ),
               ],
             ),
 
@@ -313,7 +350,7 @@ class ProfileScreen extends StatelessWidget {
                     dense: true,
                     leading: Icon(
                       Icons.alternate_email,
-                      size: 17,
+                      size: 18,
                       color: greyColor,
                     ),
                     title: Text(
@@ -333,11 +370,11 @@ class ProfileScreen extends StatelessWidget {
 
                   Divider(height: 1, color: Color(0xFFE2E8F0)),
 
-                  contactItem(Icons.mail, 'alex.rivers@email.com'),
+                  contactItem(Icons.mail_outline, 'alex.rivers@email.com'),
 
                   Divider(height: 1, color: Color(0xFFE2E8F0)),
 
-                  contactItem(Icons.phone, '+81 (90) 1234-5678'),
+                  contactItem(Icons.phone_outlined, '+81 (90) 1234-5678'),
                 ],
               ),
             ),
